@@ -3,6 +3,18 @@ plugins {
 	id 'org.springframework.boot' version '4.1.2'
 }
 
+apply plugin: 'jacoco'
+
+jacocoTestCoverageVerification {
+	violationRules {
+		rule {
+			limit {
+				minimum = 0.2
+			}
+		}
+	}
+}
+
 group = 'com.example'
 version = '0.0.1-SNAPSHOT'
 
