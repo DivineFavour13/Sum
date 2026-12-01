@@ -34,7 +34,7 @@ pipeline {
 
          stage("Static Code Analysis") {
             steps {
-                sh "./gradlew checkstyleMain"
+                bat "./gradlew checkstyleMain"
             }
          }
     }
