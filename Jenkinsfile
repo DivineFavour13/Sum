@@ -18,18 +18,24 @@ pipeline {
         }
 
         stage("Code Coverage") {
-                    steps {
-                        bat "./gradlew jacocoTestReport"
-                        publishHTML(target: [
-                            allowMissing: false,
-                            alwaysLinkToLastBuild: false,
-                            keepAll: true,
-                            reportDir: 'build/reports/jacoco/test/html',
-                            reportFiles: 'index.html',
-                            reportName: 'JaCoCo Report'
-                        ])
-                        bat "./gradlew jacocoTestCoverageVerification"
-                    }
-                }
+            steps {
+                bat "./gradlew jacocoTestReport"
+                publishHTML(target: [
+                   allowMissing: false,
+                   alwaysLinkToLastBuild: false,
+                   keepAll: true,
+                   reportDir: 'build/reports/jacoco/test/html',
+                   reportFiles: 'index.html',
+                   reportName: 'JaCoCo Report'
+                ])
+                bat "./gradlew jacocoTestCoverageVerification"
+            }
+        }
+
+         stage("Static Code Analysis") {
+            steps {
+                sh "./gradlew checkstyleMain"
+            }
+         }
     }
 }
