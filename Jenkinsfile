@@ -39,7 +39,7 @@ pipeline {
 
         post {
             always {
-                mail to: 'ugochukwudivinefavour8@gmail.com',
+                mail to: 'divinefavour5793@gmail.com',
                      subject: "Completed Pipeline: ${currentBuild.fullDisplayName}",
                      body: "Your build has been completed, please check the Jenkins console output for details: ${env.BUILD_URL}"
             }
