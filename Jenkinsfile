@@ -36,13 +36,12 @@ pipeline {
                 bat "./gradlew checkstyleMain"
             }
          }
-
-        post {
-            always {
-                mail to: 'divinefavour5793@gmail.com',
-                     subject: "Completed Pipeline: ${currentBuild.fullDisplayName}",
-                     body: "Your build has been completed, please check the Jenkins console output for details: ${env.BUILD_URL}"
-            }
+    }
+    post {
+        always {
+            mail to: 'divinefavour5793@gmail.com',
+            subject: "Completed Pipeline: ${currentBuild.fullDisplayName}",
+            body: "Your build has been completed, please check the Jenkins console output for details: ${env.BUILD_URL}"
         }
     }
 }
