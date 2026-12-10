@@ -42,6 +42,7 @@ pipeline {
             mail to: 'divinefavour5793@gmail.com',
             subject: "Completed Pipeline: ${currentBuild.fullDisplayName}",
             body: "Your build has been completed, please check the Jenkins console output for details: ${env.BUILD_URL}"
+            slackSend channel: '#build', message: "The pipeline ${currentBuild.fullDisplayName} is done"
         }
     }
 }
